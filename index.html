@@ -93,17 +93,6 @@
     font-size: 19px;
     color: var(--pine-soft);
   }
-  .sample-note {
-    display: inline-block;
-    margin-top: 12px;
-    font-size: 10px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--terra);
-    border: 1px dashed rgba(181,98,60,.45);
-    border-radius: 999px;
-    padding: 3px 12px;
-  }
   .mountains { display: block; width: 100%; height: 46px; margin-top: 6px; }
 
   /* ---------- Sticky controls ---------- */
@@ -344,8 +333,6 @@
     <h1 class="brand">Yati Cafe</h1>
     <div class="ornament" aria-hidden="true"><span></span></div>
     <p class="tagline">Mountain flavours, mindfully served</p>
-    <!-- Remove the note below once the real menu is in place -->
-    <div class="sample-note" id="sampleNote">Sample menu · dishes &amp; prices are placeholders</div>
     <svg class="mountains" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 46 L0 30 L50 12 L80 28 L120 6 L170 32 L210 16 L250 34 L300 10 L345 30 L400 18 L400 46 Z" fill="#1f3d2f" opacity=".08"/>
       <path d="M0 46 L0 38 L60 24 L110 38 L160 20 L220 40 L280 26 L330 40 L400 28 L400 46 Z" fill="#1f3d2f" opacity=".12"/>
@@ -362,551 +349,568 @@
     </div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Menu categories">
       <a class="tab is-active" role="tab" href="#menu" data-category="all" aria-selected="true">All</a>
-      <a class="tab" role="tab" href="#cat-starters" data-category="starters" aria-selected="false">Starters &amp; Snacks</a>
-      <a class="tab" role="tab" href="#cat-cafe" data-category="cafe" aria-selected="false">Cafe Bites</a>
+      <a class="tab" role="tab" href="#cat-breakfast" data-category="breakfast" aria-selected="false">Breakfast</a>
+      <a class="tab" role="tab" href="#cat-snacks" data-category="snacks" aria-selected="false">Snacks &amp; Cafe Bites</a>
+      <a class="tab" role="tab" href="#cat-tea-coffee" data-category="tea-coffee" aria-selected="false">Tea &amp; Coffee</a>
       <a class="tab" role="tab" href="#cat-mains" data-category="mains" aria-selected="false">Main Course</a>
-      <a class="tab" role="tab" href="#cat-breads-rice" data-category="breads-rice" aria-selected="false">Breads &amp; Rice</a>
-      <a class="tab" role="tab" href="#cat-chai-beverages" data-category="chai-beverages" aria-selected="false">Chai &amp; Beverages</a>
-      <a class="tab" role="tab" href="#cat-desserts" data-category="desserts" aria-selected="false">Desserts</a>
+      <a class="tab" role="tab" href="#cat-rice-breads" data-category="rice-breads" aria-selected="false">Rice &amp; Breads</a>
+      <a class="tab" role="tab" href="#cat-thalis" data-category="thalis" aria-selected="false">Thalis</a>
+      <a class="tab" role="tab" href="#cat-sides" data-category="sides" aria-selected="false">Sides &amp; Extras</a>
     </nav>
   </div>
 
   <!-- ============================================================
-       MENU  (48 dishes)
+       MENU  (51 dishes)
        HOW TO UPDATE DISHES OR PRICES LATER:
          * Each dish is one <div class="item"> block.
          * Change the text inside <span class="name">, <p class="desc">
            and <span class="price"> (keep the ₹ sign).
          * Keep data-category the same as its section's data-category.
          * Update data-search to lowercase words from the name,
-           description, category and tags, so search can find it.
+           description, category and common spelling variants.
          * To add a dish, copy a whole <div class="item"> block.
            To remove one, delete its block.
+         * Or edit tools/menu_real.py and run: python3 tools/build_static.py
        ============================================================ -->
   <main id="menu">
 
-    <!-- ===== Starters &amp; Snacks (7 items) ===== -->
-    <section class="category" id="cat-starters" data-category="starters">
+    <!-- ===== Breakfast (10 items) ===== -->
+    <section class="category" id="cat-breakfast" data-category="breakfast">
       <div class="cat-head">
-        <h2>Starters &amp; Snacks</h2>
-        <p>Warm bites for cool mountain evenings</p>
+        <h2>Breakfast</h2>
+        <p>Hot parathas and morning favourites</p>
         <div class="cat-rule" aria-hidden="true"><i></i></div>
       </div>
       <div class="items">
 
-        <!-- Paneer Tikka -->
-        <div class="item" data-category="starters" data-search="paneer tikka cottage cheese marinated in hung curd and spices, charred in the tandoor starters &amp; snacks signature">
+        <!-- Aloo Paratha (2 Pc) -->
+        <div class="item" data-category="breakfast" data-search="aloo paratha 2 pc two whole-wheat parathas stuffed with spiced potatoes breakfast aloo alu potato">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Paneer Tikka</span><span class="dots" aria-hidden="true"></span><span class="price">₹240</span></div>
-            <p class="desc">Cottage cheese marinated in hung curd and spices, charred in the tandoor</p>
-            <div class="tags"><span class="tag tag-signature">Signature</span></div>
+            <div class="row"><span class="name">Aloo Paratha (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹90</span></div>
+            <p class="desc">Two whole-wheat parathas stuffed with spiced potatoes</p>
           </div>
         </div>
 
-        <!-- Hara Bhara Kebab -->
-        <div class="item" data-category="starters" data-search="hara bhara kebab spinach, peas and potato patties with roasted spices and mint chutney starters &amp; snacks healthy">
+        <!-- Aloo Paratha (2 Pc) + Butter -->
+        <div class="item" data-category="breakfast" data-search="aloo paratha 2 pc butter two spiced potato parathas served with butter breakfast aloo alu potato makhan">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Hara Bhara Kebab</span><span class="dots" aria-hidden="true"></span><span class="price">₹190</span></div>
-            <p class="desc">Spinach, peas and potato patties with roasted spices and mint chutney</p>
-            <div class="tags"><span class="tag tag-healthy">Healthy</span></div>
+            <div class="row"><span class="name">Aloo Paratha (2 Pc) + Butter</span><span class="dots" aria-hidden="true"></span><span class="price">₹110</span></div>
+            <p class="desc">Two spiced potato parathas served with butter</p>
           </div>
         </div>
 
-        <!-- Dahi Ke Kebab -->
-        <div class="item" data-category="starters" data-search="dahi ke kebab melt-in-mouth hung curd kebabs with a crisp golden crust starters &amp; snacks ">
+        <!-- Gobhi Paratha (2 Pc) -->
+        <div class="item" data-category="breakfast" data-search="gobhi paratha 2 pc two whole-wheat parathas stuffed with seasoned cauliflower breakfast gobhi gobi gobhy cauliflower">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Dahi Ke Kebab</span><span class="dots" aria-hidden="true"></span><span class="price">₹220</span></div>
-            <p class="desc">Melt-in-mouth hung curd kebabs with a crisp golden crust</p>
+            <div class="row"><span class="name">Gobhi Paratha (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹100</span></div>
+            <p class="desc">Two whole-wheat parathas stuffed with seasoned cauliflower</p>
           </div>
         </div>
 
-        <!-- Veg Seekh Kebab -->
-        <div class="item" data-category="starters" data-search="veg seekh kebab minced vegetables and paneer skewered and grilled over coals starters &amp; snacks ">
+        <!-- Gobhi Paratha (2 Pc) + Butter -->
+        <div class="item" data-category="breakfast" data-search="gobhi paratha 2 pc butter two cauliflower parathas served with butter breakfast gobhi gobi gobhy cauliflower makhan">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Veg Seekh Kebab</span><span class="dots" aria-hidden="true"></span><span class="price">₹210</span></div>
-            <p class="desc">Minced vegetables and paneer skewered and grilled over coals</p>
+            <div class="row"><span class="name">Gobhi Paratha (2 Pc) + Butter</span><span class="dots" aria-hidden="true"></span><span class="price">₹120</span></div>
+            <p class="desc">Two cauliflower parathas served with butter</p>
           </div>
         </div>
 
-        <!-- Crispy Corn Chaat -->
-        <div class="item" data-category="starters" data-search="crispy corn chaat golden fried corn tossed with onion, peppers, chaat masala and lemon starters &amp; snacks ">
+        <!-- Pyaaz Paratha (2 Pc) -->
+        <div class="item" data-category="breakfast" data-search="pyaaz paratha 2 pc two whole-wheat parathas stuffed with spiced onions breakfast pyaaz pyaz pyaaj onion">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Crispy Corn Chaat</span><span class="dots" aria-hidden="true"></span><span class="price">₹170</span></div>
-            <p class="desc">Golden fried corn tossed with onion, peppers, chaat masala and lemon</p>
+            <div class="row"><span class="name">Pyaaz Paratha (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹90</span></div>
+            <p class="desc">Two whole-wheat parathas stuffed with spiced onions</p>
           </div>
         </div>
 
-        <!-- Aloo Tikki Chaat -->
-        <div class="item" data-category="starters" data-search="aloo tikki chaat crisp potato patties with chickpeas, sweet and tangy chutneys, and sev starters &amp; snacks spicy">
+        <!-- Pyaaz Paratha (2 Pc) + Butter -->
+        <div class="item" data-category="breakfast" data-search="pyaaz paratha 2 pc butter two onion parathas served with butter breakfast pyaaz pyaz pyaaj onion makhan">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Aloo Tikki Chaat</span><span class="dots" aria-hidden="true"></span><span class="price">₹150</span></div>
-            <p class="desc">Crisp potato patties with chickpeas, sweet and tangy chutneys, and sev</p>
-            <div class="tags"><span class="tag tag-spicy">Spicy</span></div>
+            <div class="row"><span class="name">Pyaaz Paratha (2 Pc) + Butter</span><span class="dots" aria-hidden="true"></span><span class="price">₹110</span></div>
+            <p class="desc">Two onion parathas served with butter</p>
           </div>
         </div>
 
-        <!-- Pahadi Aloo Ke Gutke -->
-        <div class="item" data-category="starters" data-search="pahadi aloo ke gutke hill-style potatoes tempered with jakhya and roasted spices starters &amp; snacks pahadi">
+        <!-- Mix Veg Paratha (2 Pc) -->
+        <div class="item" data-category="breakfast" data-search="mix veg paratha 2 pc two whole-wheat parathas stuffed with mixed vegetables breakfast mix veg vegetable">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Pahadi Aloo Ke Gutke</span><span class="dots" aria-hidden="true"></span><span class="price">₹160</span></div>
-            <p class="desc">Hill-style potatoes tempered with jakhya and roasted spices</p>
-            <div class="tags"><span class="tag tag-pahadi">Pahadi</span></div>
+            <div class="row"><span class="name">Mix Veg Paratha (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹110</span></div>
+            <p class="desc">Two whole-wheat parathas stuffed with mixed vegetables</p>
+          </div>
+        </div>
+
+        <!-- Mix Veg Paratha (2 Pc) + Butter -->
+        <div class="item" data-category="breakfast" data-search="mix veg paratha 2 pc butter two mixed vegetable parathas served with butter breakfast mix veg vegetable makhan">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Mix Veg Paratha (2 Pc) + Butter</span><span class="dots" aria-hidden="true"></span><span class="price">₹130</span></div>
+            <p class="desc">Two mixed vegetable parathas served with butter</p>
+          </div>
+        </div>
+
+        <!-- Poha -->
+        <div class="item" data-category="breakfast" data-search="poha flattened rice tempered with mustard seeds onion and mild spices breakfast pohe pauwa">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Poha</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
+            <p class="desc">Flattened rice tempered with mustard seeds, onion and mild spices</p>
+          </div>
+        </div>
+
+        <!-- Upma -->
+        <div class="item" data-category="breakfast" data-search="upma savoury semolina cooked with vegetables and mild spices breakfast uppma rava sooji">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Upma</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
+            <p class="desc">Savoury semolina cooked with vegetables and mild spices</p>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ===== Cafe Bites (7 items) ===== -->
-    <section class="category" id="cat-cafe" data-category="cafe">
+    <!-- ===== Snacks &amp; Cafe Bites (6 items) ===== -->
+    <section class="category" id="cat-snacks" data-category="snacks">
       <div class="cat-head">
-        <h2>Cafe Bites</h2>
-        <p>Light, quick and comforting</p>
+        <h2>Snacks &amp; Cafe Bites</h2>
+        <p>Crisp, quick and comforting</p>
         <div class="cat-rule" aria-hidden="true"><i></i></div>
       </div>
       <div class="items">
 
-        <!-- Bombay Grilled Sandwich -->
-        <div class="item" data-category="cafe" data-search="bombay grilled sandwich layered potato, beetroot, tomato and chutney, grilled with butter cafe bites signature">
+        <!-- Veg Sandwich (Grilled) -->
+        <div class="item" data-category="snacks" data-search="veg sandwich grilled grilled sandwich filled with fresh vegetables and chutney snacks &amp; cafe bites veg sandwich grilled toast">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Bombay Grilled Sandwich</span><span class="dots" aria-hidden="true"></span><span class="price">₹160</span></div>
-            <p class="desc">Layered potato, beetroot, tomato and chutney, grilled with butter</p>
-            <div class="tags"><span class="tag tag-signature">Signature</span></div>
+            <div class="row"><span class="name">Veg Sandwich (Grilled)</span><span class="dots" aria-hidden="true"></span><span class="price">₹100</span></div>
+            <p class="desc">Grilled sandwich filled with fresh vegetables and chutney</p>
           </div>
         </div>
 
-        <!-- Paneer Tikka Sandwich -->
-        <div class="item" data-category="cafe" data-search="paneer tikka sandwich smoky tandoori paneer, peppers and mint mayo on toasted bread cafe bites ">
+        <!-- Cheese Sandwich (Grilled) -->
+        <div class="item" data-category="snacks" data-search="cheese sandwich grilled grilled sandwich with vegetables and melted cheese snacks &amp; cafe bites cheese sandwich grilled toast">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Paneer Tikka Sandwich</span><span class="dots" aria-hidden="true"></span><span class="price">₹200</span></div>
-            <p class="desc">Smoky tandoori paneer, peppers and mint mayo on toasted bread</p>
+            <div class="row"><span class="name">Cheese Sandwich (Grilled)</span><span class="dots" aria-hidden="true"></span><span class="price">₹140</span></div>
+            <p class="desc">Grilled sandwich with vegetables and melted cheese</p>
           </div>
         </div>
 
-        <!-- Veg Maggi -->
-        <div class="item" data-category="cafe" data-search="veg maggi classic masala noodles, a himalayan traveller&#x27;s favourite cafe bites pahadi">
+        <!-- Mix Pakode (1 Plate) -->
+        <div class="item" data-category="snacks" data-search="mix pakode 1 plate a plate of crisp mixed vegetable fritters snacks &amp; cafe bites pakode pakoda pakora pakoras bhajiya bhajji">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Veg Maggi</span><span class="dots" aria-hidden="true"></span><span class="price">₹90</span></div>
+            <div class="row"><span class="name">Mix Pakode (1 Plate)</span><span class="dots" aria-hidden="true"></span><span class="price">₹100</span></div>
+            <p class="desc">A plate of crisp mixed vegetable fritters</p>
+          </div>
+        </div>
+
+        <!-- Aloo Pakode (1 Plate) -->
+        <div class="item" data-category="snacks" data-search="aloo pakode 1 plate a plate of crisp potato fritters in spiced gram flour snacks &amp; cafe bites pakode pakoda pakora pakoras bhajiya aloo potato">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Aloo Pakode (1 Plate)</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
+            <p class="desc">A plate of crisp potato fritters in spiced gram flour</p>
+          </div>
+        </div>
+
+        <!-- Bread Pakoda (2 Pc) -->
+        <div class="item" data-category="snacks" data-search="bread pakoda 2 pc two slices of bread stuffed with spiced potato and fried golden snacks &amp; cafe bites pakoda pakode pakora bread">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Bread Pakoda (2 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹70</span></div>
+            <p class="desc">Two slices of bread stuffed with spiced potato and fried golden</p>
+          </div>
+        </div>
+
+        <!-- Masala Maggi -->
+        <div class="item" data-category="snacks" data-search="masala maggi classic masala noodles a himalayan traveller&#x27;s favourite snacks &amp; cafe bites maggi maggie noodles">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Masala Maggi</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
             <p class="desc">Classic masala noodles, a Himalayan traveller&#x27;s favourite</p>
-            <div class="tags"><span class="tag tag-pahadi">Pahadi</span></div>
-          </div>
-        </div>
-
-        <!-- Veg Cheese Maggi -->
-        <div class="item" data-category="cafe" data-search="veg cheese maggi masala noodles topped with a generous layer of melted cheese cafe bites ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Veg Cheese Maggi</span><span class="dots" aria-hidden="true"></span><span class="price">₹120</span></div>
-            <p class="desc">Masala noodles topped with a generous layer of melted cheese</p>
-          </div>
-        </div>
-
-        <!-- Masala French Fries -->
-        <div class="item" data-category="cafe" data-search="masala french fries crispy fries tossed in indian spice mix cafe bites ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Masala French Fries</span><span class="dots" aria-hidden="true"></span><span class="price">₹130</span></div>
-            <p class="desc">Crispy fries tossed in Indian spice mix</p>
-          </div>
-        </div>
-
-        <!-- Steamed Veg Momos -->
-        <div class="item" data-category="cafe" data-search="steamed veg momos himalayan dumplings with vegetables, served with spicy red chutney cafe bites spicy">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Steamed Veg Momos</span><span class="dots" aria-hidden="true"></span><span class="price">₹140</span></div>
-            <p class="desc">Himalayan dumplings with vegetables, served with spicy red chutney</p>
-            <div class="tags"><span class="tag tag-spicy">Spicy</span></div>
-          </div>
-        </div>
-
-        <!-- Indori Poha -->
-        <div class="item" data-category="cafe" data-search="indori poha flattened rice with mustard seeds, turmeric, sev and pomegranate cafe bites healthy jain">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Indori Poha</span><span class="dots" aria-hidden="true"></span><span class="price">₹110</span></div>
-            <p class="desc">Flattened rice with mustard seeds, turmeric, sev and pomegranate</p>
-            <div class="tags"><span class="tag tag-healthy">Healthy</span><span class="tag tag-jain">Jain</span></div>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ===== Main Course (8 items) ===== -->
-    <section class="category" id="cat-mains" data-category="mains">
+    <!-- ===== Tea &amp; Coffee (7 items) ===== -->
+    <section class="category" id="cat-tea-coffee" data-category="tea-coffee">
       <div class="cat-head">
-        <h2>Main Course</h2>
-        <p>Slow-cooked curries and wholesome dals</p>
-        <div class="cat-rule" aria-hidden="true"><i></i></div>
-      </div>
-      <div class="items">
-
-        <!-- Paneer Butter Masala -->
-        <div class="item" data-category="mains" data-search="paneer butter masala soft paneer in a velvety tomato, butter and cashew gravy main course signature">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Paneer Butter Masala</span><span class="dots" aria-hidden="true"></span><span class="price">₹280</span></div>
-            <p class="desc">Soft paneer in a velvety tomato, butter and cashew gravy</p>
-            <div class="tags"><span class="tag tag-signature">Signature</span></div>
-          </div>
-        </div>
-
-        <!-- Kadai Paneer -->
-        <div class="item" data-category="mains" data-search="kadai paneer paneer and peppers cooked with freshly pounded kadai spices main course spicy">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Kadai Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹270</span></div>
-            <p class="desc">Paneer and peppers cooked with freshly pounded kadai spices</p>
-            <div class="tags"><span class="tag tag-spicy">Spicy</span></div>
-          </div>
-        </div>
-
-        <!-- Shahi Paneer -->
-        <div class="item" data-category="mains" data-search="shahi paneer paneer simmered in a rich, mildly sweet royal cream gravy main course ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Shahi Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹290</span></div>
-            <p class="desc">Paneer simmered in a rich, mildly sweet royal cream gravy</p>
-          </div>
-        </div>
-
-        <!-- Dal Makhani -->
-        <div class="item" data-category="mains" data-search="dal makhani black lentils slow-cooked overnight with butter and cream main course signature">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Dal Makhani</span><span class="dots" aria-hidden="true"></span><span class="price">₹230</span></div>
-            <p class="desc">Black lentils slow-cooked overnight with butter and cream</p>
-            <div class="tags"><span class="tag tag-signature">Signature</span></div>
-          </div>
-        </div>
-
-        <!-- Dal Tadka -->
-        <div class="item" data-category="mains" data-search="dal tadka yellow lentils tempered with cumin, garlic and ghee main course ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Dal Tadka</span><span class="dots" aria-hidden="true"></span><span class="price">₹200</span></div>
-            <p class="desc">Yellow lentils tempered with cumin, garlic and ghee</p>
-          </div>
-        </div>
-
-        <!-- Garhwali Kafuli -->
-        <div class="item" data-category="mains" data-search="garhwali kafuli spinach and fenugreek greens slow-cooked in an iron kadhai main course pahadi healthy">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Garhwali Kafuli</span><span class="dots" aria-hidden="true"></span><span class="price">₹240</span></div>
-            <p class="desc">Spinach and fenugreek greens slow-cooked in an iron kadhai</p>
-            <div class="tags"><span class="tag tag-pahadi">Pahadi</span><span class="tag tag-healthy">Healthy</span></div>
-          </div>
-        </div>
-
-        <!-- Chana Masala -->
-        <div class="item" data-category="mains" data-search="chana masala chickpeas in a tangy onion-tomato masala main course ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Chana Masala</span><span class="dots" aria-hidden="true"></span><span class="price">₹210</span></div>
-            <p class="desc">Chickpeas in a tangy onion-tomato masala</p>
-          </div>
-        </div>
-
-        <!-- Mix Vegetable Curry -->
-        <div class="item" data-category="mains" data-search="mix vegetable curry seasonal vegetables in a homestyle spiced gravy main course healthy">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Mix Vegetable Curry</span><span class="dots" aria-hidden="true"></span><span class="price">₹220</span></div>
-            <p class="desc">Seasonal vegetables in a homestyle spiced gravy</p>
-            <div class="tags"><span class="tag tag-healthy">Healthy</span></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== Breads &amp; Rice (10 items) ===== -->
-    <section class="category" id="cat-breads-rice" data-category="breads-rice">
-      <div class="cat-head">
-        <h2>Breads &amp; Rice</h2>
-        <p>Fresh from the tandoor and the kitchen</p>
-        <div class="cat-rule" aria-hidden="true"><i></i></div>
-      </div>
-      <div class="items">
-
-        <!-- Tandoori Roti -->
-        <div class="item" data-category="breads-rice" data-search="tandoori roti whole-wheat flatbread baked in the clay oven (plain / butter) breads &amp; rice ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Tandoori Roti</span><span class="dots" aria-hidden="true"></span><span class="price">₹30</span></div>
-            <p class="desc">Whole-wheat flatbread baked in the clay oven (plain / butter)</p>
-          </div>
-        </div>
-
-        <!-- Butter Naan -->
-        <div class="item" data-category="breads-rice" data-search="butter naan soft leavened bread brushed with butter breads &amp; rice ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Butter Naan</span><span class="dots" aria-hidden="true"></span><span class="price">₹60</span></div>
-            <p class="desc">Soft leavened bread brushed with butter</p>
-          </div>
-        </div>
-
-        <!-- Garlic Naan -->
-        <div class="item" data-category="breads-rice" data-search="garlic naan naan topped with roasted garlic and coriander breads &amp; rice ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Garlic Naan</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
-            <p class="desc">Naan topped with roasted garlic and coriander</p>
-          </div>
-        </div>
-
-        <!-- Lachha Paratha -->
-        <div class="item" data-category="breads-rice" data-search="lachha paratha flaky, layered whole-wheat paratha breads &amp; rice ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Lachha Paratha</span><span class="dots" aria-hidden="true"></span><span class="price">₹70</span></div>
-            <p class="desc">Flaky, layered whole-wheat paratha</p>
-          </div>
-        </div>
-
-        <!-- Aloo Paratha -->
-        <div class="item" data-category="breads-rice" data-search="aloo paratha stuffed with spiced potatoes, served with curd and pickle breads &amp; rice signature">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Aloo Paratha</span><span class="dots" aria-hidden="true"></span><span class="price">₹130</span></div>
-            <p class="desc">Stuffed with spiced potatoes, served with curd and pickle</p>
-            <div class="tags"><span class="tag tag-signature">Signature</span></div>
-          </div>
-        </div>
-
-        <!-- Paneer Paratha -->
-        <div class="item" data-category="breads-rice" data-search="paneer paratha stuffed with herbed paneer, served with curd and pickle breads &amp; rice ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Paneer Paratha</span><span class="dots" aria-hidden="true"></span><span class="price">₹160</span></div>
-            <p class="desc">Stuffed with herbed paneer, served with curd and pickle</p>
-          </div>
-        </div>
-
-        <!-- Steamed Basmati Rice -->
-        <div class="item" data-category="breads-rice" data-search="steamed basmati rice fragrant long-grain basmati breads &amp; rice jain">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Steamed Basmati Rice</span><span class="dots" aria-hidden="true"></span><span class="price">₹120</span></div>
-            <p class="desc">Fragrant long-grain basmati</p>
-            <div class="tags"><span class="tag tag-jain">Jain</span></div>
-          </div>
-        </div>
-
-        <!-- Jeera Rice -->
-        <div class="item" data-category="breads-rice" data-search="jeera rice basmati tempered with cumin and ghee breads &amp; rice ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Jeera Rice</span><span class="dots" aria-hidden="true"></span><span class="price">₹150</span></div>
-            <p class="desc">Basmati tempered with cumin and ghee</p>
-          </div>
-        </div>
-
-        <!-- Veg Biryani -->
-        <div class="item" data-category="breads-rice" data-search="veg biryani layered basmati with vegetables and saffron, served with raita breads &amp; rice ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Veg Biryani</span><span class="dots" aria-hidden="true"></span><span class="price">₹240</span></div>
-            <p class="desc">Layered basmati with vegetables and saffron, served with raita</p>
-          </div>
-        </div>
-
-        <!-- Rajma Chawal -->
-        <div class="item" data-category="breads-rice" data-search="rajma chawal kidney beans in homestyle gravy with steamed rice breads &amp; rice pahadi">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Rajma Chawal</span><span class="dots" aria-hidden="true"></span><span class="price">₹200</span></div>
-            <p class="desc">Kidney beans in homestyle gravy with steamed rice</p>
-            <div class="tags"><span class="tag tag-pahadi">Pahadi</span></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== Chai &amp; Beverages (10 items) ===== -->
-    <section class="category" id="cat-chai-beverages" data-category="chai-beverages">
-      <div class="cat-head">
-        <h2>Chai &amp; Beverages</h2>
+        <h2>Tea &amp; Coffee</h2>
         <p>To sip while the mist rolls over the hills</p>
         <div class="cat-rule" aria-hidden="true"><i></i></div>
       </div>
       <div class="items">
 
         <!-- Masala Chai -->
-        <div class="item" data-category="chai-beverages" data-search="masala chai milk tea brewed with ginger, cardamom and warming spices chai &amp; beverages signature">
+        <div class="item" data-category="tea-coffee" data-search="masala chai milk tea brewed with ginger cardamom and warming spices tea &amp; coffee chai tea masala">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Masala Chai</span><span class="dots" aria-hidden="true"></span><span class="price">₹50</span></div>
+            <div class="row"><span class="name">Masala Chai</span><span class="dots" aria-hidden="true"></span><span class="price">₹30</span></div>
             <p class="desc">Milk tea brewed with ginger, cardamom and warming spices</p>
-            <div class="tags"><span class="tag tag-signature">Signature</span></div>
           </div>
         </div>
 
-        <!-- Adrak Tulsi Chai -->
-        <div class="item" data-category="chai-beverages" data-search="adrak tulsi chai ginger and holy basil tea, soothing for the throat chai &amp; beverages healthy">
+        <!-- Adrak Chai -->
+        <div class="item" data-category="tea-coffee" data-search="adrak chai milk tea brewed with fresh ginger tea &amp; coffee chai tea adrak ginger">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Adrak Tulsi Chai</span><span class="dots" aria-hidden="true"></span><span class="price">₹60</span></div>
-            <p class="desc">Ginger and holy basil tea, soothing for the throat</p>
-            <div class="tags"><span class="tag tag-healthy">Healthy</span></div>
+            <div class="row"><span class="name">Adrak Chai</span><span class="dots" aria-hidden="true"></span><span class="price">₹30</span></div>
+            <p class="desc">Milk tea brewed with fresh ginger</p>
           </div>
         </div>
 
-        <!-- Pahadi Herbal Kahwa -->
-        <div class="item" data-category="chai-beverages" data-search="pahadi herbal kahwa kashmiri-style green tea with saffron, cinnamon and almonds chai &amp; beverages pahadi">
+        <!-- Black Coffee -->
+        <div class="item" data-category="tea-coffee" data-search="black coffee hot coffee served without milk tea &amp; coffee coffee">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Pahadi Herbal Kahwa</span><span class="dots" aria-hidden="true"></span><span class="price">₹90</span></div>
-            <p class="desc">Kashmiri-style green tea with saffron, cinnamon and almonds</p>
-            <div class="tags"><span class="tag tag-pahadi">Pahadi</span></div>
+            <div class="row"><span class="name">Black Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">₹50</span></div>
+            <p class="desc">Hot coffee served without milk</p>
           </div>
         </div>
 
-        <!-- Turmeric Latte -->
-        <div class="item" data-category="chai-beverages" data-search="turmeric latte golden milk with turmeric, black pepper and a touch of jaggery chai &amp; beverages healthy">
+        <!-- Milk Coffee -->
+        <div class="item" data-category="tea-coffee" data-search="milk coffee hot coffee with milk tea &amp; coffee coffee">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Turmeric Latte</span><span class="dots" aria-hidden="true"></span><span class="price">₹120</span></div>
-            <p class="desc">Golden milk with turmeric, black pepper and a touch of jaggery</p>
-            <div class="tags"><span class="tag tag-healthy">Healthy</span></div>
+            <div class="row"><span class="name">Milk Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">₹60</span></div>
+            <p class="desc">Hot coffee with milk</p>
           </div>
         </div>
 
-        <!-- Cappuccino -->
-        <div class="item" data-category="chai-beverages" data-search="cappuccino espresso with steamed milk and a thick foam chai &amp; beverages ">
+        <!-- Green Tea -->
+        <div class="item" data-category="tea-coffee" data-search="green tea light and refreshing green tea tea &amp; coffee tea">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Cappuccino</span><span class="dots" aria-hidden="true"></span><span class="price">₹140</span></div>
-            <p class="desc">Espresso with steamed milk and a thick foam</p>
+            <div class="row"><span class="name">Green Tea</span><span class="dots" aria-hidden="true"></span><span class="price">₹40</span></div>
+            <p class="desc">Light and refreshing green tea</p>
           </div>
         </div>
 
-        <!-- Cafe Latte -->
-        <div class="item" data-category="chai-beverages" data-search="cafe latte smooth espresso with velvety steamed milk chai &amp; beverages ">
+        <!-- Lemon Tea -->
+        <div class="item" data-category="tea-coffee" data-search="lemon tea tea with a refreshing hint of lemon tea &amp; coffee tea nimbu">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Cafe Latte</span><span class="dots" aria-hidden="true"></span><span class="price">₹150</span></div>
-            <p class="desc">Smooth espresso with velvety steamed milk</p>
+            <div class="row"><span class="name">Lemon Tea</span><span class="dots" aria-hidden="true"></span><span class="price">₹40</span></div>
+            <p class="desc">Tea with a refreshing hint of lemon</p>
           </div>
         </div>
 
-        <!-- Hot Chocolate -->
-        <div class="item" data-category="chai-beverages" data-search="hot chocolate rich cocoa with steamed milk, perfect for chilly evenings chai &amp; beverages ">
+        <!-- Hot Milk -->
+        <div class="item" data-category="tea-coffee" data-search="hot milk a warm glass of milk tea &amp; coffee milk doodh">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Hot Chocolate</span><span class="dots" aria-hidden="true"></span><span class="price">₹160</span></div>
-            <p class="desc">Rich cocoa with steamed milk, perfect for chilly evenings</p>
-          </div>
-        </div>
-
-        <!-- Cold Coffee -->
-        <div class="item" data-category="chai-beverages" data-search="cold coffee chilled blended coffee with milk and ice cream chai &amp; beverages ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Cold Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">₹150</span></div>
-            <p class="desc">Chilled blended coffee with milk and ice cream</p>
-          </div>
-        </div>
-
-        <!-- Fresh Lime Soda -->
-        <div class="item" data-category="chai-beverages" data-search="fresh lime soda sweet, salted or mixed chai &amp; beverages vegan">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Fresh Lime Soda</span><span class="dots" aria-hidden="true"></span><span class="price">₹80</span></div>
-            <p class="desc">Sweet, salted or mixed</p>
-            <div class="tags"><span class="tag tag-vegan">Vegan</span></div>
-          </div>
-        </div>
-
-        <!-- Masala Chaas -->
-        <div class="item" data-category="chai-beverages" data-search="masala chaas spiced buttermilk with roasted cumin and mint chai &amp; beverages ">
-          <span class="veg" role="img" aria-label="Vegetarian"></span>
-          <div class="info">
-            <div class="row"><span class="name">Masala Chaas</span><span class="dots" aria-hidden="true"></span><span class="price">₹70</span></div>
-            <p class="desc">Spiced buttermilk with roasted cumin and mint</p>
+            <div class="row"><span class="name">Hot Milk</span><span class="dots" aria-hidden="true"></span><span class="price">₹50</span></div>
+            <p class="desc">A warm glass of milk</p>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ===== Desserts (6 items) ===== -->
-    <section class="category" id="cat-desserts" data-category="desserts">
+    <!-- ===== Main Course (14 items) ===== -->
+    <section class="category" id="cat-mains" data-category="mains">
       <div class="cat-head">
-        <h2>Desserts</h2>
-        <p>A sweet ending</p>
+        <h2>Main Course</h2>
+        <p>Homestyle curries and dals for lunch and dinner</p>
         <div class="cat-rule" aria-hidden="true"><i></i></div>
       </div>
       <div class="items">
 
-        <!-- Gulab Jamun -->
-        <div class="item" data-category="desserts" data-search="gulab jamun two warm khoya dumplings soaked in cardamom-rose syrup desserts signature">
+        <!-- Dal Makhani -->
+        <div class="item" data-category="mains" data-search="dal makhani black lentils slow-cooked with butter and cream main course daal dhal">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Gulab Jamun</span><span class="dots" aria-hidden="true"></span><span class="price">₹90</span></div>
-            <p class="desc">Two warm khoya dumplings soaked in cardamom-rose syrup</p>
-            <div class="tags"><span class="tag tag-signature">Signature</span></div>
+            <div class="row"><span class="name">Dal Makhani</span><span class="dots" aria-hidden="true"></span><span class="price">₹180</span></div>
+            <p class="desc">Black lentils slow-cooked with butter and cream</p>
           </div>
         </div>
 
-        <!-- Gajar Ka Halwa -->
-        <div class="item" data-category="desserts" data-search="gajar ka halwa slow-cooked carrot pudding with ghee and nuts desserts ">
+        <!-- Dal Tadka -->
+        <div class="item" data-category="mains" data-search="dal tadka yellow lentils tempered with cumin garlic and ghee main course daal dhal tarka">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Gajar Ka Halwa</span><span class="dots" aria-hidden="true"></span><span class="price">₹130</span></div>
-            <p class="desc">Slow-cooked carrot pudding with ghee and nuts</p>
+            <div class="row"><span class="name">Dal Tadka</span><span class="dots" aria-hidden="true"></span><span class="price">₹150</span></div>
+            <p class="desc">Yellow lentils tempered with cumin, garlic and ghee</p>
           </div>
         </div>
 
-        <!-- Jhangora Ki Kheer -->
-        <div class="item" data-category="desserts" data-search="jhangora ki kheer creamy barnyard-millet pudding from the garhwal hills desserts pahadi healthy">
+        <!-- Kadhai Paneer -->
+        <div class="item" data-category="mains" data-search="kadhai paneer paneer and peppers cooked with freshly pounded kadhai spices main course kadhai kadai karahi cottage cheese">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Jhangora Ki Kheer</span><span class="dots" aria-hidden="true"></span><span class="price">₹120</span></div>
-            <p class="desc">Creamy barnyard-millet pudding from the Garhwal hills</p>
-            <div class="tags"><span class="tag tag-pahadi">Pahadi</span><span class="tag tag-healthy">Healthy</span></div>
+            <div class="row"><span class="name">Kadhai Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹240</span></div>
+            <p class="desc">Paneer and peppers cooked with freshly pounded kadhai spices</p>
           </div>
         </div>
 
-        <!-- Bal Mithai -->
-        <div class="item" data-category="desserts" data-search="bal mithai almora&#x27;s roasted khoya fudge rolled in white sugar pearls desserts pahadi">
+        <!-- Shahi Paneer -->
+        <div class="item" data-category="mains" data-search="shahi paneer paneer simmered in a rich mildly sweet creamy gravy main course shahi shai cottage cheese">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Bal Mithai</span><span class="dots" aria-hidden="true"></span><span class="price">₹140</span></div>
-            <p class="desc">Almora&#x27;s roasted khoya fudge rolled in white sugar pearls</p>
-            <div class="tags"><span class="tag tag-pahadi">Pahadi</span></div>
+            <div class="row"><span class="name">Shahi Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹240</span></div>
+            <p class="desc">Paneer simmered in a rich, mildly sweet creamy gravy</p>
           </div>
         </div>
 
-        <!-- Malai Kulfi -->
-        <div class="item" data-category="desserts" data-search="malai kulfi traditional dense, creamy frozen dessert with pistachios desserts ">
+        <!-- Matar Paneer -->
+        <div class="item" data-category="mains" data-search="matar paneer paneer and green peas in a spiced tomato gravy main course matar mutter mattar peas cottage cheese">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Malai Kulfi</span><span class="dots" aria-hidden="true"></span><span class="price">₹100</span></div>
-            <p class="desc">Traditional dense, creamy frozen dessert with pistachios</p>
+            <div class="row"><span class="name">Matar Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹220</span></div>
+            <p class="desc">Paneer and green peas in a spiced tomato gravy</p>
           </div>
         </div>
 
-        <!-- Chocolate Brownie -->
-        <div class="item" data-category="desserts" data-search="chocolate brownie fudgy brownie served warm desserts ">
+        <!-- Palak Paneer -->
+        <div class="item" data-category="mains" data-search="palak paneer paneer in a smooth spiced spinach gravy main course palak spinach cottage cheese">
           <span class="veg" role="img" aria-label="Vegetarian"></span>
           <div class="info">
-            <div class="row"><span class="name">Chocolate Brownie</span><span class="dots" aria-hidden="true"></span><span class="price">₹150</span></div>
-            <p class="desc">Fudgy brownie served warm</p>
+            <div class="row"><span class="name">Palak Paneer</span><span class="dots" aria-hidden="true"></span><span class="price">₹220</span></div>
+            <p class="desc">Paneer in a smooth, spiced spinach gravy</p>
+          </div>
+        </div>
+
+        <!-- Mix Veg -->
+        <div class="item" data-category="mains" data-search="mix veg seasonal vegetables cooked in a homestyle spiced gravy main course mix veg vegetable sabzi sabji">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Mix Veg</span><span class="dots" aria-hidden="true"></span><span class="price">₹170</span></div>
+            <p class="desc">Seasonal vegetables cooked in a homestyle spiced gravy</p>
+          </div>
+        </div>
+
+        <!-- Aloo Gobhi -->
+        <div class="item" data-category="mains" data-search="aloo gobhi potatoes and cauliflower cooked with indian spices main course aloo gobhi gobi cauliflower potato sabzi">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Aloo Gobhi</span><span class="dots" aria-hidden="true"></span><span class="price">₹160</span></div>
+            <p class="desc">Potatoes and cauliflower cooked with Indian spices</p>
+          </div>
+        </div>
+
+        <!-- Bhindi Masala -->
+        <div class="item" data-category="mains" data-search="bhindi masala okra sautéed with onions tomatoes and spices main course bhindi bhendi okra ladyfinger sabzi">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Bhindi Masala</span><span class="dots" aria-hidden="true"></span><span class="price">₹170</span></div>
+            <p class="desc">Okra sautéed with onions, tomatoes and spices</p>
+          </div>
+        </div>
+
+        <!-- Jeera Aloo -->
+        <div class="item" data-category="mains" data-search="jeera aloo potatoes tossed with cumin and spices main course jeera zeera cumin aloo potato">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Jeera Aloo</span><span class="dots" aria-hidden="true"></span><span class="price">₹140</span></div>
+            <p class="desc">Potatoes tossed with cumin and spices</p>
+          </div>
+        </div>
+
+        <!-- Chole Masala -->
+        <div class="item" data-category="mains" data-search="chole masala chickpeas simmered in a tangy onion-tomato masala main course chole chhole chana cholay chickpeas">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Chole Masala</span><span class="dots" aria-hidden="true"></span><span class="price">₹170</span></div>
+            <p class="desc">Chickpeas simmered in a tangy onion-tomato masala</p>
+          </div>
+        </div>
+
+        <!-- Rajma Masala -->
+        <div class="item" data-category="mains" data-search="rajma masala kidney beans simmered in a homestyle spiced gravy main course rajma rajmah kidney beans">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Rajma Masala</span><span class="dots" aria-hidden="true"></span><span class="price">₹170</span></div>
+            <p class="desc">Kidney beans simmered in a homestyle spiced gravy</p>
+          </div>
+        </div>
+
+        <!-- Malai Kofta -->
+        <div class="item" data-category="mains" data-search="malai kofta soft vegetable and paneer dumplings in a creamy gravy main course malai kofta kofta">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Malai Kofta</span><span class="dots" aria-hidden="true"></span><span class="price">₹230</span></div>
+            <p class="desc">Soft vegetable and paneer dumplings in a creamy gravy</p>
+          </div>
+        </div>
+
+        <!-- Seasonal Veg -->
+        <div class="item" data-category="mains" data-search="seasonal veg fresh seasonal vegetables cooked in a homestyle gravy main course seasonal veg vegetable sabzi">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Seasonal Veg</span><span class="dots" aria-hidden="true"></span><span class="price">₹160</span></div>
+            <p class="desc">Fresh seasonal vegetables cooked in a homestyle gravy</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Rice &amp; Breads (8 items) ===== -->
+    <section class="category" id="cat-rice-breads" data-category="rice-breads">
+      <div class="cat-head">
+        <h2>Rice &amp; Breads</h2>
+        <p>Steamed rice and fresh rotis</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Steamed Rice -->
+        <div class="item" data-category="rice-breads" data-search="steamed rice plain steamed rice rice &amp; breads rice chawal">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Steamed Rice</span><span class="dots" aria-hidden="true"></span><span class="price">₹100</span></div>
+            <p class="desc">Plain steamed rice</p>
+          </div>
+        </div>
+
+        <!-- Jeera Rice -->
+        <div class="item" data-category="rice-breads" data-search="jeera rice rice tempered with cumin rice &amp; breads jeera zeera cumin rice chawal">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Jeera Rice</span><span class="dots" aria-hidden="true"></span><span class="price">₹130</span></div>
+            <p class="desc">Rice tempered with cumin</p>
+          </div>
+        </div>
+
+        <!-- Veg Pulao -->
+        <div class="item" data-category="rice-breads" data-search="veg pulao fragrant rice cooked with mixed vegetables rice &amp; breads pulao pilaf pulav rice">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Veg Pulao</span><span class="dots" aria-hidden="true"></span><span class="price">₹150</span></div>
+            <p class="desc">Fragrant rice cooked with mixed vegetables</p>
+          </div>
+        </div>
+
+        <!-- Veg Biryani + Raita -->
+        <div class="item" data-category="rice-breads" data-search="veg biryani raita spiced vegetable biryani served with raita rice &amp; breads biryani biriyani rice raita">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Veg Biryani + Raita</span><span class="dots" aria-hidden="true"></span><span class="price">₹180</span></div>
+            <p class="desc">Spiced vegetable biryani served with raita</p>
+          </div>
+        </div>
+
+        <!-- Tawa Roti (1 Pc) -->
+        <div class="item" data-category="rice-breads" data-search="tawa roti 1 pc whole-wheat roti cooked on the tawa rice &amp; breads roti chapati chapatti tawa">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Tawa Roti (1 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹15</span></div>
+            <p class="desc">Whole-wheat roti cooked on the tawa</p>
+          </div>
+        </div>
+
+        <!-- Butter Roti (1 Pc) -->
+        <div class="item" data-category="rice-breads" data-search="butter roti 1 pc whole-wheat roti brushed with butter rice &amp; breads roti chapati chapatti butter">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Butter Roti (1 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹20</span></div>
+            <p class="desc">Whole-wheat roti brushed with butter</p>
+          </div>
+        </div>
+
+        <!-- Plain Paratha (1 Pc) -->
+        <div class="item" data-category="rice-breads" data-search="plain paratha 1 pc layered whole-wheat paratha rice &amp; breads paratha parantha parotha">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Plain Paratha (1 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹40</span></div>
+            <p class="desc">Layered whole-wheat paratha</p>
+          </div>
+        </div>
+
+        <!-- Butter Paratha (1 Pc) -->
+        <div class="item" data-category="rice-breads" data-search="butter paratha 1 pc layered whole-wheat paratha with butter rice &amp; breads paratha parantha parotha butter">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Butter Paratha (1 Pc)</span><span class="dots" aria-hidden="true"></span><span class="price">₹50</span></div>
+            <p class="desc">Layered whole-wheat paratha with butter</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Thalis (2 items) ===== -->
+    <section class="category" id="cat-thalis" data-category="thalis">
+      <div class="cat-head">
+        <h2>Thalis</h2>
+        <p>A complete meal on one plate</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Veg Thali -->
+        <div class="item" data-category="thalis" data-search="veg thali dal 1 sabzi rice 4 roti salad thalis thali thaali meal platter">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Veg Thali</span><span class="dots" aria-hidden="true"></span><span class="price">₹220</span></div>
+            <p class="desc">Dal, 1 Sabzi, Rice, 4 Roti, Salad</p>
+          </div>
+        </div>
+
+        <!-- Special Thali -->
+        <div class="item" data-category="thalis" data-search="special thali dal makhani paneer 1 sabzi jeera rice 4 butter roti salad sweet thalis thali thaali meal platter special">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Special Thali</span><span class="dots" aria-hidden="true"></span><span class="price">₹320</span></div>
+            <p class="desc">Dal Makhani, Paneer, 1 Sabzi, Jeera Rice, 4 Butter Roti, Salad, Sweet</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Sides &amp; Extras (4 items) ===== -->
+    <section class="category" id="cat-sides" data-category="sides">
+      <div class="cat-head">
+        <h2>Sides &amp; Extras</h2>
+        <p>Little additions to complete your meal</p>
+        <div class="cat-rule" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="items">
+
+        <!-- Mix Veg Raita -->
+        <div class="item" data-category="sides" data-search="mix veg raita cool yoghurt mixed with vegetables and roasted cumin sides &amp; extras raita yogurt yoghurt curd dahi">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Mix Veg Raita</span><span class="dots" aria-hidden="true"></span><span class="price">₹70</span></div>
+            <p class="desc">Cool yoghurt mixed with vegetables and roasted cumin</p>
+          </div>
+        </div>
+
+        <!-- Dahi (1 Bowl) -->
+        <div class="item" data-category="sides" data-search="dahi 1 bowl a bowl of fresh curd optional sides &amp; extras dahi curd yogurt yoghurt optional">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Dahi (1 Bowl)</span><span class="dots" aria-hidden="true"></span><span class="price">₹50</span></div>
+            <p class="desc">A bowl of fresh curd (optional)</p>
+          </div>
+        </div>
+
+        <!-- Salad Plate -->
+        <div class="item" data-category="sides" data-search="salad plate a plate of fresh sliced salad sides &amp; extras salad">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Salad Plate</span><span class="dots" aria-hidden="true"></span><span class="price">₹60</span></div>
+            <p class="desc">A plate of fresh sliced salad</p>
+          </div>
+        </div>
+
+        <!-- Butter (1 Cube) -->
+        <div class="item" data-category="sides" data-search="butter 1 cube a cube of butter sides &amp; extras butter makhan">
+          <span class="veg" role="img" aria-label="Vegetarian"></span>
+          <div class="info">
+            <div class="row"><span class="name">Butter (1 Cube)</span><span class="dots" aria-hidden="true"></span><span class="price">₹30</span></div>
+            <p class="desc">A cube of butter</p>
           </div>
         </div>
 
